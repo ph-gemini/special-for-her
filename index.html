@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>A Special Space</title>
+    <title>Cloudy Notes</title>
     <style>
         * {
             margin: 0;
@@ -11,130 +11,146 @@
             box-sizing: border-box;
         }
 
-        html {
-            scroll-behavior: smooth;
-            /* Scroll snap function for pull up/down feel */
-            scroll-snap-type: y mandatory;
-        }
-
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            /* Bright, Vibrant Sky Blue & Cloud White Gradient */
-            background: linear-gradient(135deg, #38bdf8, #818cf8, #c084fc, #e0f2fe);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Bright Yellow to Soft Sunburst Gradient Background */
+            background: linear-gradient(135deg, #fef08a, #fef08a, #fde047, #fef9c3);
             background-size: 300% 300%;
-            animation: brightSky 12s ease infinite;
-            color: #0f172a;
+            animation: yellowGlow 10s ease infinite;
+            overflow: hidden;
+            position: relative;
+            color: #1e293b;
         }
 
-        @keyframes brightSky {
+        @keyframes yellowGlow {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
             100% { background-position: 0% 50%; }
         }
 
-        /* Full Screen Section Snap */
-        .section {
-            height: 100vh;
-            width: 100vw;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
-            scroll-snap-align: start;
-            position: relative;
+        /* Pure CSS Animated Cloud Elements */
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 100px;
+            box-shadow: 0 8px 32px 0 rgba(251, 191, 36, 0.2);
+            animation: floatClouds linear infinite;
         }
 
-        /* Glassmorphism Card with High Quality Finish */
+        .cloud::before, .cloud::after {
+            content: '';
+            position: absolute;
+            background: rgba(255, 255, 255, 0.85);
+            border-radius: 50%;
+        }
+
+        /* Cloud 1 */
+        .cloud1 {
+            width: 200px;
+            height: 60px;
+            top: 10%;
+            left: -220px;
+            animation-duration: 22s;
+        }
+        .cloud1::before { width: 100px; height: 100px; top: -50px; left: 30px; }
+        .cloud1::after { width: 70px; height: 70px; top: -35px; left: 100px; }
+
+        /* Cloud 2 */
+        .cloud2 {
+            width: 300px;
+            height: 90px;
+            bottom: 15%;
+            left: -320px;
+            animation-duration: 28s;
+            animation-delay: 4s;
+        }
+        .cloud2::before { width: 140px; height: 140px; top: -70px; left: 40px; }
+        .cloud2::after { width: 100px; height: 100px; top: -50px; left: 150px; }
+
+        @keyframes floatClouds {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(calc(100vw + 400px)); }
+        }
+
+        /* Modern Glass Card Container */
         .card {
-            max-width: 700px;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.88);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border: 2px solid rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 10;
+            max-width: 680px;
+            width: 90%;
+            max-height: 85vh;
+            overflow-y: auto;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 2px solid #ffffff;
             border-radius: 32px;
-            padding: 50px 40px;
-            box-shadow: 0 25px 50px -12px rgba(14, 165, 233, 0.35);
-            text-align: center;
+            padding: 45px 35px;
+            box-shadow: 0 20px 40px rgba(234, 179, 8, 0.25);
         }
 
-        /* Bold & Clear Typography */
+        /* Custom Scrollbar for Long Text */
+        .card::-webkit-scrollbar {
+            width: 8px;
+        }
+        .card::-webkit-scrollbar-thumb {
+            background: #fde047;
+            border-radius: 10px;
+        }
+
+        /* Typography */
         h1 {
-            font-size: 2.5rem;
+            font-size: 2.2rem;
             font-weight: 800;
-            color: #0284c7;
+            color: #ca8a04;
             margin-bottom: 24px;
-            letter-spacing: -0.03em;
+            letter-spacing: -0.02em;
         }
 
         p {
-            font-size: 1.35rem; /* စာလုံးအရွယ်အစား သိသိသာသာ ကြီးပေးထားပါတယ် */
-            line-height: 1.8;
-            color: #1e293b;
+            font-size: 1.25rem;
+            line-height: 1.85;
+            color: #334155;
             font-weight: 500;
+            margin-bottom: 20px;
         }
 
-        /* Pull Down / Scroll Indicator Indicator */
-        .scroll-indicator {
-            position: absolute;
-            bottom: 30px;
-            font-size: 1rem;
-            font-weight: 700;
-            color: #ffffff;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-            animation: bounce 2s infinite;
-            background: rgba(255, 255, 255, 0.3);
-            padding: 8px 18px;
-            border-radius: 20px;
-            backdrop-filter: blur(5px);
-        }
-
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
-            40% { transform: translateY(-10px); }
-            60% { transform: translateY(-5px); }
+        p:last-child {
+            margin-bottom: 0;
         }
 
         @media (max-width: 600px) {
             .card {
-                padding: 35px 25px;
+                padding: 30px 20px;
             }
             h1 {
-                font-size: 2rem;
+                font-size: 1.75rem;
             }
             p {
-                font-size: 1.15rem;
+                font-size: 1.1rem;
             }
         }
     </style>
 </head>
 <body>
 
-    <!-- SECTION 1 -->
-    <div class="section">
-        <div class="card">
-            <h1>Part 1: The Beginning</h1>
-            <p>Write your first big message here. The fonts are much larger, super clean, and very easy to read on any device screen.</p>
-        </div>
-        <div class="scroll-indicator">↓ Pull Up / Scroll Down</div>
-    </div>
+    <!-- Animated Background Clouds -->
+    <div class="cloud cloud1"></div>
+    <div class="cloud cloud2"></div>
 
-    <!-- SECTION 2 -->
-    <div class="section">
-        <div class="card">
-            <h1>Part 2: Deep Thoughts</h1>
-            <p>Add your second section of content here. Users can snap smoothly from card to card as they pull up or scroll down.</p>
-        </div>
-        <div class="scroll-indicator">↓ Keep Going</div>
-    </div>
+    <!-- Main Content Card -->
+    <div class="card">
+        <h1>Cloudy Thoughts</h1>
+        
+        <p>Your long paragraph starts here. You can write as much text as you want inside this clean white box. The box automatically adds a custom smooth yellow scrollbar when the text gets very long.</p>
+        
+        <p>This layout gives off an energetic yet super comforting aesthetic with bright animated clouds floating in the background without distracting from your message.</p>
 
-    <!-- SECTION 3 (You can add as many sections as you want!) -->
-    <div class="section">
-        <div class="card">
-            <h1>Part 3: Final Message</h1>
-            <p>This is where you drop your final punchline or takeaway statement. Elegant, bright, and highly memorable.</p>
-        </div>
+        <p>Keep adding your text here paragraph by paragraph...</p>
     </div>
 
 </body>
