@@ -58,7 +58,7 @@
             box-shadow: 0 30px 60px rgba(0, 0, 0, 0.15);
         }
 
-        /* TYPEWRITER ANIMATION FOR TITLES */
+        /* TYPEWRITER BASE STYLING */
         .typewriter {
             display: inline-block;
             overflow: hidden;
@@ -67,7 +67,12 @@
             font-size: 2rem;
             font-weight: 800;
             margin-bottom: 20px;
-            animation: typing 3s steps(25, end), blink 0.75s infinite;
+            width: 0; /* Initially hidden */
+        }
+
+        /* Active Class Triggered by JS on Scroll */
+        .typewriter.start-typing {
+            animation: typing 2.5s steps(25, end) forwards, blink 0.75s infinite;
         }
 
         @keyframes typing {
@@ -125,7 +130,22 @@
             60% { transform: translateY(-4px); }
         }
 
-        /* SECTION 1: VIBRANT SKY BLUE & CLOUDS & SPARKLES */
+        /* FLOATING EMOJI ANIMATION FOR ALL PAGES */
+        .floating-element {
+            position: absolute;
+            font-size: 26px;
+            opacity: 0.8;
+            animation: floatUp 7s infinite ease-in;
+            pointer-events: none;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) rotate(0deg) scale(0.8); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+        }
+
+        /* SECTION 1: VIBRANT SKY BLUE & CLOUDS & SPARKLES & LEO/MUSIC */
         #sec1 {
             background: linear-gradient(135deg, #38bdf8, #0284c7, #7dd3fc);
         }
@@ -133,7 +153,6 @@
         #sec1 .glow-left { top: -50px; left: -50px; background: #bae6fd; }
         #sec1 .glow-right { bottom: -50px; right: -50px; background: #e0f2fe; }
 
-        /* Clouds */
         .cloud {
             position: absolute;
             background: rgba(255, 255, 255, 0.85);
@@ -152,7 +171,6 @@
             100% { transform: translateX(calc(100vw + 300px)); }
         }
 
-        /* Sparkles/Stars */
         .star {
             position: absolute;
             width: 8px;
@@ -175,20 +193,7 @@
         #sec2 .glow-left { top: -50px; right: -50px; background: #fce7f3; }
         #sec2 .glow-right { bottom: -50px; left: -50px; background: #ffe4e6; }
 
-        /* Floating Hearts Animation */
-        .heart {
-            position: absolute;
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 24px;
-            animation: floatHeart 6s infinite ease-in;
-        }
-        @keyframes floatHeart {
-            0% { transform: translateY(100vh) scale(0.8); opacity: 0; }
-            50% { opacity: 0.8; }
-            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
-        }
-
-        /* SECTION 3: SOFT VIBRANT GREEN */
+        /* SECTION 3: SOFT VIBRANT GREEN & FLOWERS */
         #sec3 {
             background: linear-gradient(135deg, #4ade80, #22c55e, #bbf7d0);
         }
@@ -215,9 +220,15 @@
         <div class="star" style="top: 40%; left: 75%; animation-delay: 1s;"></div>
         <div class="star" style="top: 70%; left: 20%; animation-delay: 0.5s;"></div>
 
+        <!-- Leo & Music Note Floating Emojis -->
+        <div class="floating-element" style="left: 10%; animation-delay: 0s;">♌</div>
+        <div class="floating-element" style="left: 40%; animation-delay: 2.5s;">🎶</div>
+        <div class="floating-element" style="left: 70%; animation-delay: 4.5s;">🎵</div>
+        <div class="floating-element" style="left: 85%; animation-delay: 1.5s;">♌</div>
+
         <div class="card">
             <div class="typewriter">Part 1: Sky Clear</div>
-            <p>Write your first long story or message here. This section is wrapped in a vibrant sky blue background with floating clouds and glowing stars.</p>
+            <p>Write your first long story or message here. This section is wrapped in a vibrant sky blue background with floating clouds, stars, Leo signs, and music notes.</p>
             <p>You can add multiple paragraphs naturally without breaking the layout...</p>
         </div>
         
@@ -229,9 +240,9 @@
         <div class="side-glow glow-left"></div>
         <div class="side-glow glow-right"></div>
 
-        <div class="heart" style="left: 15%; animation-delay: 0s;">🌸</div>
-        <div class="heart" style="left: 45%; animation-delay: 2s;">💖</div>
-        <div class="heart" style="left: 80%; animation-delay: 4s;">✨</div>
+        <div class="floating-element" style="left: 15%; animation-delay: 0s;">🌸</div>
+        <div class="floating-element" style="left: 45%; animation-delay: 2s;">💖</div>
+        <div class="floating-element" style="left: 80%; animation-delay: 4s;">✨</div>
 
         <div class="card">
             <div class="typewriter">Part 2: Pure Feelings</div>
@@ -246,11 +257,39 @@
         <div class="side-glow glow-left"></div>
         <div class="side-glow glow-right"></div>
 
+        <!-- Flower Floating Emojis -->
+        <div class="floating-element" style="left: 20%; animation-delay: 0.5s;">💐</div>
+        <div class="floating-element" style="left: 50%; animation-delay: 3s;">🌸</div>
+        <div class="floating-element" style="left: 75%; animation-delay: 1.5s;">🌿</div>
+
         <div class="card">
             <div class="typewriter">Part 3: Final Chapter</div>
             <p>Write your final conclusion or takeaway statement here in this vibrant soft green section. Clean, refreshing, and impactful.</p>
         </div>
     </div>
 
+    <!-- SCRIPT FOR SCROLL-TRIGGERED TYPEWRITER -->
+    <script>
+        const observerOptions = {
+            threshold: 0.6
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const typewriter = entry.target.querySelector('.typewriter');
+                    if (typewriter && !typewriter.classList.contains('start-typing')) {
+                        typewriter.classList.add('start-typing');
+                    }
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            observer.observe(section);
+        });
+    </script>
+
 </body>
-</html>
+                                                                              </html>
+                                                                              ဈ
